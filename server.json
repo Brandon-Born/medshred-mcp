@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.fdamatrix/medshred",
+  "title": "FDAMatrix MedShred — FDA 510(k) & QMSR Intelligence",
+  "description": "Pay-per-call FDA 510(k) predicate DAG, AI/PCCP, recall & QMSR facility compliance MCP.",
+  "version": "0.1.0",
+  "websiteUrl": "https://api.fdamatrix.com",
+  "repository": {
+    "url": "https://github.com/Brandon-Born/medshred-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.fdamatrix.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional prepaid Bearer API key (`Bearer ms_live_...`). Omit to use x402 v2 Base Mainnet USDC per-call payment challenges.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

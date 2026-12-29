@@ -1,0 +1,10 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "Brandon-Born"
+  ],
+  "name": "com.fdamatrix/medshred",
+  "url": "https://api.fdamatrix.com/mcp",
+  "homepage": "https://api.fdamatrix.com",
+  "repository": "https://github.com/Brandon-Born/medshred-mcp"
+}
