@@ -9,7 +9,7 @@ MedShred (`https://api.fdamatrix.com`) provides pre-shredded FDA medical device 
 
 ## 1. Zero-Card Self-Onboarding (Instant $0.25 Free Trial Key)
 
-If `MEDSHRED_API_KEY` is not set and you do not have an x402 Base Mainnet USDC wallet, claim an instant 7-day trial Bearer key preloaded with **$0.25 USD** (50 `/v1/triage` scans or 1 full `/v1/shred` compliance matrix; 1 per IP / 30 days):
+If `MEDSHRED_API_KEY` is not set and you do not have an x402 Base Mainnet USDC wallet, claim an instant 7-day trial Bearer key preloaded with **$0.25 USD** (50 `/v1/triage` scans, or triage + either 1 `/v1/shred/{id}` or 1 `/v1/lineage/{id}` call = `$0.155` total, leaving `$0.095` for `/v1/diff` or `/v1/search/semantic`; 1 per IP / 30 days). Do not chain two `$0.15` deep calls (`$0.305`) on an unfunded `$0.25` trial key:
 
 ```bash
 curl -sS -X POST https://api.fdamatrix.com/v1/keys/trial \
@@ -33,6 +33,7 @@ Always follow progressive disclosure — scan cheaply first, then unlock deep sh
    Retrieve pre-shredded `primary_predicates` vs. `reference_devices`, Indications for Use (IFU), AI/ML & Predetermined Change Control Plan (PCCP) details, clinical validation sample sizes, and recognized consensus standards (every predicate ID citation-verified against the FDA PDF).
 5. **3-Hop Predicate Lineage & 10-Digit FEI Dossier (`GET /v1/lineage/{id}` | MCP: `medshred_trace_lineage_and_fei` | $0.15):**
    Trace 3-hop ancestor & descendant predicate DAGs, recover Class I/II/III recall taint across blank-`openfda` enforcement records, and reconcile 7-digit FDA registrations to canonical 10-digit FEI facility records and QMSR inspection history.
+- **Coverage vs. Zero Recalls:** Always check `signals.has_lineage` on `/v1/triage`, `pdf_available` on `/v1/shred/{id}` and lineage `nodes[]`, and `HTTP 404` responses before reporting "0 recalls" — distinguish missing indexed coverage from verified zero indexed recall links.
 
 ## 3. Connect via MCP
 

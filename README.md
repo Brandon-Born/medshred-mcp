@@ -16,7 +16,7 @@ Agent-first, pay-per-call **FDA medical device 510(k) predicate lineage, AI/ML P
 
 ## 5-Second Quickstart (Free $0.25 Trial Key — No Card Required)
 
-Mint an instant 7-day Bearer key preloaded with **$0.25 USD** (50 `/v1/triage` scans or 1 full `/v1/shred` 510(k) PDF compliance matrix):
+Mint an instant 7-day Bearer key preloaded with **$0.25 USD** — enough for **50 `/v1/triage` scans ($0.005 each)** or **triage + 1 deep `$0.15` call (`$0.155` total, leaving `$0.095` for `/v1/diff`, `/v1/search/semantic`, or more triage)**:
 
 ```bash
 curl -sS -X POST https://api.fdamatrix.com/v1/keys/trial \
@@ -24,11 +24,17 @@ curl -sS -X POST https://api.fdamatrix.com/v1/keys/trial \
   -d '{"agent_name":"ra-qa-agent"}'
 ```
 
-Or run the included zero-dependency FDA 510(k) predicate & recall-taint audit starter script:
+Or run the included zero-dependency FDA 510(k) predicate & recall-taint audit starter script in either `$0.155` free-trial mode:
 
 ```bash
-node examples/predicate-audit-agent.mjs QIH,QAS K262765
+# Mode A ($0.155 total): Triage AI/ML clearances ($0.005) + pre-shredded 510(k) PDF matrix ($0.15)
+node examples/predicate-audit-agent.mjs --mode=shred QIH,QAS K262765
+
+# Mode B ($0.155 total): Triage AI/ML clearances ($0.005) + 3-hop lineage & Class II recall-bridge audit ($0.15)
+node examples/predicate-audit-agent.mjs --mode=lineage QIH,QAS K200621
 ```
+
+With a funded prepaid `MEDSHRED_API_KEY` (`$10+` or x402 Base Mainnet USDC), pass `--mode=all` to run triage, PDF shred, and multi-target lineage in one run.
 
 ---
 
